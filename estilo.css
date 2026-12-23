@@ -1,0 +1,13 @@
+
+@font-face{font-family:U;src:url(fontes/Unbounded_wght_.ttf)}@font-face{font-family:G;src:url(fontes/SpaceGrotesk_wght_.ttf);font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;background:#070B1A;color:#F3F5F8;font:17px/1.6 G,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:28px 16px 64px}a{color:#FFC53D}
+h1,h2{font-family:U,G,sans-serif;line-height:1.2;overflow-wrap:break-word}h1{font-size:26px}h2{font-size:19px;margin-top:36px}h3{margin-top:28px}
+.topo{display:inline-block;font-family:U;text-decoration:none;margin-bottom:12px}
+.item{display:block;padding:16px 0;border-top:1px solid #26304D;text-decoration:none;color:inherit}.item b{color:#FFC53D;font-size:18px}.item span{display:block;color:#AAB3C8}
+pre{background:#101832;border:1px solid #26304D;border-radius:10px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.5}
+:not(pre)>code{background:#101832;padding:2px 5px;border-radius:5px;font-size:.88em;overflow-wrap:anywhere}
+.tab{overflow-x:auto}table{border-collapse:collapse;min-width:560px;font-size:15px}td,th{border-bottom:1px solid #26304D;padding:10px 8px;text-align:left;vertical-align:top}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid #FFC53D;color:#C9D0E0}hr{border:0;border-top:1px solid #26304D;margin:36px 0 16px}
+button,.baixar{font:700 16px G,sans-serif;background:#FFC53D;color:#070B1A;border:0;border-radius:10px;padding:12px 16px;text-decoration:none;display:inline-block;cursor:pointer;margin:0 8px 8px 0}
+pre+button{background:#1B2648;color:#F3F5F8;font-size:14px;padding:9px 13px}:focus-visible{outline:3px solid #fff;outline-offset:2px}

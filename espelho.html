@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompts do espelho | Pekas.IA</title><meta name="description" content="Peça para o Claude te analisar"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>Prompts do espelho: peça para o Claude te analisar</h1>
+<p>Cole de 5 a 15 decisões, anotações ou mensagens suas (as reais, com data se tiver). Depois mande um destes prompts:</p>
+<p><strong>1. Padrões</strong></p>
+<pre><code>Abaixo estão decisões e anotações minhas. Que padrões você vê no meu jeito de decidir?
+Para cada padrão, cite pelo menos 1 exemplo real do texto (copie o trecho). Sem exemplo, não conta.
+</code></pre>
+<p><strong>2. Onde eu me saboto</strong></p>
+<pre><code>Com base só no que está abaixo, onde eu pareço me sabotar? Aponte o trecho exato e diga
+o que eu poderia ter feito diferente naquele caso. Se não houver evidência, diga que não há.
+</code></pre>
+<p><strong>3. O que eu evito</strong></p>
+<pre><code>O que eu pareço evitar sem perceber (assuntos, decisões, pessoas, tarefas)? Mostre o trecho
+que sustenta cada ponto e me faça 1 pergunta difícil sobre cada um.
+</code></pre>
+<p><strong>A regra que faz funcionar:</strong> peça sempre um exemplo real para cada padrão. Sem isso, a resposta vira horóscopo: genérica, e serve para qualquer pessoa.</p>
+<blockquote>
+<p>Isso é um exercício de autoconhecimento, não terapia. Para questões de saúde mental, procure um profissional.</p>
+</blockquote>
+<hr />
+<p>Feito pelo @pekass.ia. Não somos afiliados à Anthropic.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

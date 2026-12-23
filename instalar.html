@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como instalar uma skill | Pekas.IA</title><meta name="description" content="No claude.ai e no Claude Code"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>Como instalar uma skill</h1>
+<p>As nossas skills são só texto: um arquivo com instruções para o Claude, sem nenhum programa junto. Mesmo assim, leia qualquer skill antes de instalar, venha de quem vier.</p>
+<h2>No claude.ai, pelo computador</h2>
+<p>Funciona em todos os planos, inclusive no grátis.</p>
+<ol>
+<li><strong>Ligue a opção de arquivos:</strong> Configurações → Capacidades → &quot;Criar e editar arquivos&quot;. Em inglês é Settings → Capabilities → &quot;Create and edit files&quot;; em algumas contas aparece como &quot;Code execution and file creation&quot;.</li>
+<li><strong>Baixe o arquivo da skill</strong> (termina em <code>.md</code>).</li>
+<li><strong>Abra claude.ai/customize/skills</strong>, clique em adicionar e escolha &quot;Upload skill&quot;. Se aparecer só &quot;Upload plugin&quot;, use esse.</li>
+<li><strong>Escolha o arquivo baixado.</strong></li>
+</ol>
+<p>Pronto: a skill aparece na sua lista e só você vê. O Claude usa a skill sozinho quando o pedido combina, ou você chama pelo nome (por exemplo, &quot;passa o bastão&quot;).</p>
+<h2>No Claude Code</h2>
+<p>Crie uma pasta com o nome da skill e ponha o arquivo dentro, com o nome <code>SKILL.md</code>:</p>
+<ul>
+<li><strong>Para todos os projetos:</strong> <code>~/.claude/skills/passa-o-bastao/SKILL.md</code></li>
+<li><strong>Só para um projeto:</strong> <code>.claude/skills/passa-o-bastao/SKILL.md</code>, dentro da pasta do projeto</li>
+</ul>
+<p>No Windows, <code>~</code> é a sua pasta de usuário (<code>C:\Users\SEU_NOME</code>).</p>
+<h2>Se o envio der erro</h2>
+<ul>
+<li>Confira se o arquivo termina em <code>.md</code> e se o cabeçalho (as linhas entre os dois <code>---</code>) não foi mexido.</li>
+<li>Se for mandar em <code>.zip</code>: zipe a pasta, não só o arquivo, e a pasta precisa ter o mesmo nome da skill (por exemplo, <code>passa-o-bastao/SKILL.md</code> dentro do zip).</li>
+</ul>
+<h2>Sem instalar</h2>
+<p>Abra o arquivo, copie o texto que vem depois do segundo <code>---</code> e cole como primeira mensagem de um chat novo. Dá para colar em outras IAs também, mas só testamos no Claude.</p>
+<h2>No celular</h2>
+<p>A página oficial do Claude não diz se o app de celular usa skills. Instale pelo site, no computador.</p>
+<hr />
+<p>Fontes (9/12/2026): <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a> e <a href="https://claude.com/docs/skills/how-to">Skills: how to</a>, na ajuda oficial do Claude.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Criar jogo | Pekas.IA</title><meta name="description" content="Skill de jogo para o Claude e o Codex"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>Criar jogo (HTML5, um arquivo)</h1><p><a class="baixar" href="criar-jogo.zip" download>Baixar a skill</a><button id="copiar-skill">Copiar o texto</button></p><p><a href="instalar.html">Como instalar</a></p><pre id="skill" hidden>---
+name: criar-jogo
+description: Cria um jogo jogável no navegador (HTML5, um arquivo só, sem instalar nada) a partir de uma ideia curta, gastando pouco token. Fecha a ideia em poucas linhas, escreve o jogo de uma vez e testa antes de entregar. Use quando a pessoa pedir para criar, fazer, programar ou prototipar um jogo, minigame, clone de jogo clássico (Tetris, Snake, Flappy, Pong, Breakout, plataforma, corrida, tiro, quebra-cabeça) ou &quot;um jogo de…&quot;. Não use para jogos em Unity, Unreal, Godot ou Roblox, nem para mexer num jogo grande que já existe.
+---
+
+# Criar jogo (HTML5, um arquivo)
+
+O que mais gasta token ao pedir um jogo para uma IA é o vai e volta: plano longo, explicação de cada linha, arquivo reescrito inteiro a cada ajuste. Esta skill entrega um jogo que funciona na primeira vez, num arquivo só, e depois só mexe no que precisa.
+
+## Passo 1: fechar a ideia (no máximo 5 linhas)
+
+Se faltar algo, faça **uma** pergunta só, com as opções já sugeridas. Se a ideia estiver clara, não pergunte nada.
+
+Escreva a ficha e siga direto, sem esperar aprovação:
+
+```text
+Jogo: [nome] · Gênero: [ex.: Tetris com gravidade invertida]
+Objetivo: [como ganha / como perde]
+Controles: [teclado e toque]
+O giro: [o que deixa diferente do clássico, 1 frase]
+Visual: [paleta de 4–5 cores + estilo]
+```
+
+## Passo 2: escrever o jogo de uma vez
+
+Um arquivo `index.html` com HTML, CSS e JS juntos. Nada de biblioteca externa, a não ser que a pessoa peça (Phaser ou Three.js por CDN).
+
+Regras do código:
+
+1. **Laço com passo fixo:** `requestAnimationFrame` e lógica a 60 passos por segundo (acumulador de tempo). Assim a velocidade é a mesma em qualquer tela.
+2. **Estados claros:** `menu`, `jogando`, `pausa`, `fim`. A tecla P pausa e a tecla R reinicia.
+3. **Canvas que se ajusta à tela**, nítido em celular (`devicePixelRatio`).
+4. **Controles de teclado e de toque** (botões na tela ou deslizar), sempre os dois.
+5. **&quot;Juice&quot; barato:** pelo menos 3 destes: tremida de tela curta, partículas simples, piscar ao acertar, som com WebAudio gerado no código (sem arquivos).
+6. **Placar e recorde** salvos no `localStorage`.
+7. **Dificuldade que sobe aos poucos** (velocidade, quantidade ou tempo).
+8. Constantes de ajuste no topo do script (`VELOCIDADE`, `GRAVIDADE`…), para mudar sem caçar no código.
+
+## Passo 3: testar antes de entregar
+
+Antes de dizer que está pronto, confira:
+
+- [ ] Abre sem erro no console.
+- [ ] Dá para ganhar ou perder, e o R reinicia do zero.
+- [ ] Os controles respondem (teclado e toque).
+- [ ] Nada sai da tela e nada atravessa parede.
+- [ ] A pausa congela a lógica e os timers do jogo. Animações só de enfeite podem continuar.
+
+Se puder rodar comandos (Claude Code, Codex):
+
+1. Extraia o `&lt;script&gt;` para um arquivo e rode `node --check` nele (pega erro de sintaxe).
+2. Abra num navegador sem janela e tire um print: `chrome --headless=new --window-size=540,960 --virtual-time-budget=4000 --screenshot=tela.png file:///caminho/index.html`. Olhe o print.
+3. Para testar uma partida, deixe no código um modo de teste: com `?teste=1` na URL, o jogo começa sozinho e simula algumas teclas. Assim o print mostra o jogo rodando, não só o menu.
+
+Se não puder rodar nada, releia o laço, as colisões e o reinício procurando erros.
+
+## Passo 4: entregar curto
+
+1. O arquivo inteiro, uma vez só. Se você gravou o arquivo no disco (Claude Code, Codex), basta o caminho dele, sem colar o código.
+2. Três linhas: como abrir (&quot;salve como index.html e abra no navegador&quot;), os controles e as 3 constantes mais legais de mexer.
+3. Nada de explicar o código linha por linha, a não ser que a pessoa peça.
+
+## Depois: ajustes gastando pouco
+
+Para cada pedido de mudança, devolva **só o trecho que muda** (a função ou o bloco, com o nome), nunca o arquivo inteiro de novo. Se a mudança mexer em mais da metade do código, avise e pergunte se é melhor reescrever.
+
+---
+Funciona com o Claude (Claude Code ou claude.ai, como skill) e com o GPT no Codex (pasta de skills ou AGENTS.md). Feita pelo @pekass.ia. Não somos afiliados à Anthropic nem à OpenAI.
+</pre>
+<p>O que mais gasta token ao pedir um jogo para uma IA é o vai e volta: plano longo, explicação de cada linha, arquivo reescrito inteiro a cada ajuste. Esta skill entrega um jogo que funciona na primeira vez, num arquivo só, e depois só mexe no que precisa.</p>
+<h2>Passo 1: fechar a ideia (no máximo 5 linhas)</h2>
+<p>Se faltar algo, faça <strong>uma</strong> pergunta só, com as opções já sugeridas. Se a ideia estiver clara, não pergunte nada.</p>
+<p>Escreva a ficha e siga direto, sem esperar aprovação:</p>
+<pre><code class="language-text">Jogo: [nome] · Gênero: [ex.: Tetris com gravidade invertida]
+Objetivo: [como ganha / como perde]
+Controles: [teclado e toque]
+O giro: [o que deixa diferente do clássico, 1 frase]
+Visual: [paleta de 4–5 cores + estilo]
+</code></pre>
+<h2>Passo 2: escrever o jogo de uma vez</h2>
+<p>Um arquivo <code>index.html</code> com HTML, CSS e JS juntos. Nada de biblioteca externa, a não ser que a pessoa peça (Phaser ou Three.js por CDN).</p>
+<p>Regras do código:</p>
+<ol>
+<li><strong>Laço com passo fixo:</strong> <code>requestAnimationFrame</code> e lógica a 60 passos por segundo (acumulador de tempo). Assim a velocidade é a mesma em qualquer tela.</li>
+<li><strong>Estados claros:</strong> <code>menu</code>, <code>jogando</code>, <code>pausa</code>, <code>fim</code>. A tecla P pausa e a tecla R reinicia.</li>
+<li><strong>Canvas que se ajusta à tela</strong>, nítido em celular (<code>devicePixelRatio</code>).</li>
+<li><strong>Controles de teclado e de toque</strong> (botões na tela ou deslizar), sempre os dois.</li>
+<li><strong>&quot;Juice&quot; barato:</strong> pelo menos 3 destes: tremida de tela curta, partículas simples, piscar ao acertar, som com WebAudio gerado no código (sem arquivos).</li>
+<li><strong>Placar e recorde</strong> salvos no <code>localStorage</code>.</li>
+<li><strong>Dificuldade que sobe aos poucos</strong> (velocidade, quantidade ou tempo).</li>
+<li>Constantes de ajuste no topo do script (<code>VELOCIDADE</code>, <code>GRAVIDADE</code>…), para mudar sem caçar no código.</li>
+</ol>
+<h2>Passo 3: testar antes de entregar</h2>
+<p>Antes de dizer que está pronto, confira:</p>
+<ul>
+<li>[ ] Abre sem erro no console.</li>
+<li>[ ] Dá para ganhar ou perder, e o R reinicia do zero.</li>
+<li>[ ] Os controles respondem (teclado e toque).</li>
+<li>[ ] Nada sai da tela e nada atravessa parede.</li>
+<li>[ ] A pausa congela a lógica e os timers do jogo. Animações só de enfeite podem continuar.</li>
+</ul>
+<p>Se puder rodar comandos (Claude Code, Codex):</p>
+<ol>
+<li>Extraia o <code>&lt;script&gt;</code> para um arquivo e rode <code>node --check</code> nele (pega erro de sintaxe).</li>
+<li>Abra num navegador sem janela e tire um print: <code>chrome --headless=new --window-size=540,960 --virtual-time-budget=4000 --screenshot=tela.png file:///caminho/index.html</code>. Olhe o print.</li>
+<li>Para testar uma partida, deixe no código um modo de teste: com <code>?teste=1</code> na URL, o jogo começa sozinho e simula algumas teclas. Assim o print mostra o jogo rodando, não só o menu.</li>
+</ol>
+<p>Se não puder rodar nada, releia o laço, as colisões e o reinício procurando erros.</p>
+<h2>Passo 4: entregar curto</h2>
+<ol>
+<li>O arquivo inteiro, uma vez só. Se você gravou o arquivo no disco (Claude Code, Codex), basta o caminho dele, sem colar o código.</li>
+<li>Três linhas: como abrir (&quot;salve como index.html e abra no navegador&quot;), os controles e as 3 constantes mais legais de mexer.</li>
+<li>Nada de explicar o código linha por linha, a não ser que a pessoa peça.</li>
+</ol>
+<h2>Depois: ajustes gastando pouco</h2>
+<p>Para cada pedido de mudança, devolva <strong>só o trecho que muda</strong> (a função ou o bloco, com o nome), nunca o arquivo inteiro de novo. Se a mudança mexer em mais da metade do código, avise e pergunte se é melhor reescrever.</p>
+<hr />
+<p>Funciona com o Claude (Claude Code ou claude.ai, como skill) e com o GPT no Codex (pasta de skills ou AGENTS.md). Feita pelo @pekass.ia. Não somos afiliados à Anthropic nem à OpenAI.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

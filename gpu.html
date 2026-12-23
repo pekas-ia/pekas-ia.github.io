@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2 placas de vídeo de graça | Pekas.IA</title><meta name="description" content="Passo a passo do Kaggle com o código pronto"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>2 placas de vídeo de graça no Kaggle (Google): passo a passo</h1>
+<p>Dados da página oficial do Kaggle, conferidos em 16/12/2026:</p>
+<ul>
+<li><strong>Placas:</strong> a opção &quot;T4 x2&quot; dá 2 NVIDIA Tesla T4, de 16 GB cada, segundo a NVIDIA.</li>
+<li><strong>Cota:</strong> cerca de 30 horas por semana (às vezes mais), que zera toda semana.</li>
+<li><strong>Sessão:</strong> até 12 horas.</li>
+<li><strong>Fila:</strong> em horário cheio pode haver fila.</li>
+</ul>
+<h2>1. Ligar a GPU</h2>
+<ol>
+<li>Crie uma conta grátis em kaggle.com. Se ele pedir para verificar o celular, verifique: sem isso a GPU e a internet do notebook podem ficar travadas.</li>
+<li>Clique em <strong>Create &gt; New Notebook</strong>.</li>
+<li>No painel da direita, abra <strong>Settings &gt; Accelerator</strong> e escolha <strong>GPU T4 x2</strong>.</li>
+<li>Em <strong>Settings</strong>, ligue também <strong>Internet</strong> (para instalar pacotes).</li>
+</ol>
+<h2>2. Conferir se as 2 placas apareceram</h2>
+<p>Cole numa célula e rode (Shift+Enter):</p>
+<pre><code class="language-python">!nvidia-smi
+</code></pre>
+<p>Têm que aparecer duas &quot;Tesla T4&quot;.</p>
+<h2>3. Exemplos prontos</h2>
+<p><strong>Transcrever um áudio ou vídeo (Whisper):</strong></p>
+<pre><code class="language-python">!pip -q install openai-whisper
+import whisper
+modelo = whisper.load_model(&quot;large-v3&quot;, device=&quot;cuda&quot;)
+print(modelo.transcribe(&quot;/kaggle/input/SEU-ARQUIVO.mp3&quot;, language=&quot;pt&quot;)[&quot;text&quot;])
+</code></pre>
+<p>(Suba o arquivo em <strong>Add Input &gt; Upload</strong> no painel da direita.)</p>
+<p><strong>Gerar imagem (Stable Diffusion XL):</strong></p>
+<pre><code class="language-python">!pip -q install diffusers transformers accelerate
+import torch
+from diffusers import StableDiffusionXLPipeline
+pipe = StableDiffusionXLPipeline.from_pretrained(&quot;stabilityai/stable-diffusion-xl-base-1.0&quot;, torch_dtype=torch.float16).to(&quot;cuda&quot;)
+pipe(&quot;um pinguim astronauta, 3D, fundo azul&quot;).images[0].save(&quot;/kaggle/working/imagem.png&quot;)
+</code></pre>
+<p>(A imagem fica em <strong>Output</strong>, no painel da direita.)</p>
+<p><strong>Usar as 2 placas juntas (PyTorch):</strong></p>
+<pre><code class="language-python">import torch
+print(torch.cuda.device_count())   # deve mostrar 2
+# modelo = torch.nn.DataParallel(modelo)  # divide o trabalho entre as 2 T4
+</code></pre>
+<h2>4. Dicas para a cota render</h2>
+<ul>
+<li>Desligue a sessão quando parar (<strong>Stop session</strong>): o tempo conta enquanto ela estiver ligada.</li>
+<li>Para testar o código, use só a CPU. Ligue a GPU na hora de rodar de verdade.</li>
+<li>Os arquivos em <code>/kaggle/working</code> ficam salvos (até 20 GB).</li>
+</ul>
+<hr />
+<p>Feito pelo @pekass.ia. Não somos afiliados ao Google, ao Kaggle nem à NVIDIA.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

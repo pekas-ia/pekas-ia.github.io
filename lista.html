@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Para de pagar ferramenta pra tudo | Pekas.IA</title><meta name="description" content="O que usar em cada tarefa"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>Para de pagar ferramenta de IA pra tudo: o que usar no lugar</h1>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>Use</th>
+<th>Custo</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editar vídeo</td>
+<td>Claude + skill HyperFrames</td>
+<td>o plano do Claude que você já tem</td>
+<td>Instale a skill HyperFrames no Claude Code e peça o vídeo em português: ele escreve e renderiza</td>
+</tr>
+<tr>
+<td>Ler PDF gigante</td>
+<td>Gemini (gemini.google.com)</td>
+<td>grátis, dentro do limite da conta Google</td>
+<td>Anexe o PDF e peça só os trechos que importam, palavra por palavra e com a página. Prompt pronto n<a href="trio.html">o guia TRIO</a></td>
+</tr>
+<tr>
+<td>Transcrever áudio ou vídeo</td>
+<td>Whisper (código aberto) no Kaggle</td>
+<td>grátis, dentro da cota semanal de GPU do Kaggle</td>
+<td>Passo a passo com o código pronto <a href="gpu.html">no guia GPU</a> (2 placas T4 de graça)</td>
+</tr>
+<tr>
+<td>Revisar texto</td>
+<td>ChatGPT (o plano que você já paga)</td>
+<td>o que você já paga</td>
+<td>Cole o texto e a fonte e peça só a lista de erros, sem reescrever</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regra de ouro:</strong> cada IA no que ela faz melhor, e o Claude gasta token só no que importa.</p>
+<hr />
+<p>Feito pelo @pekass.ia. Não somos afiliados à Anthropic, ao Google nem à OpenAI. Os limites grátis mudam: confira na página de cada serviço.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

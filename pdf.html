@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O Gemini lê o PDF | Pekas.IA</title><meta name="description" content="Skill para documento gigante"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>O Gemini lê, o Claude escreve</h1><p><a class="baixar" href="gemini-le-o-pdf.zip" download>Baixar a skill</a><button id="copiar-skill">Copiar o texto</button></p><p><a href="instalar.html">Como instalar</a></p><pre id="skill" hidden>---
+name: gemini-le-o-pdf
+description: Para PDFs e documentos grandes (dezenas ou centenas de páginas), monta um pedido para o Gemini ler o arquivo e devolver só os trechos que importam, e depois trabalha só com esse extrato, sem carregar o documento inteiro na conversa. Use quando a pessoa quiser analisar, resumir ou tirar respostas de um PDF, livro, edital, lei, contrato, relatório ou planilha grande, ou quando anexar um arquivo muito grande.
+---
+
+# O Gemini lê, o Claude escreve
+
+Um PDF grande ocupa dezenas de milhares de tokens na conversa e pesa em toda mensagem que vem depois. O Gemini aceita arquivos grandes no app gratuito, dentro do limite da conta Google. Esta skill usa o Gemini só para achar e copiar o que importa; o Claude faz o trabalho com o extrato.
+
+## Passo 1: entender o pedido
+
+Se ainda não estiver claro, pergunte o que a pessoa quer do documento: a pergunta, o tipo de resultado (resumo, lista, tabela, texto) e para quê.
+
+## Passo 2: escrever o pedido para o Gemini
+
+Entregue, dentro de um bloco de código, um pedido pronto neste formato (troque o que está entre colchetes):
+
+```text
+Leia o arquivo anexado inteiro. Vou usar o resultado em outra IA, então:
+1. Copie, palavra por palavra, só os trechos que ajudam a responder: [pergunta da pessoa]
+2. Antes de cada trecho, escreva onde ele está (página, capítulo ou artigo).
+3. Não resuma e não comente. Não inclua nada que não ajude a responder.
+4. No fim, liste o que você procurou e não encontrou.
+Limite: até 1.500 palavras.
+```
+
+Depois do bloco, escreva: &quot;Abra o Gemini (gemini.google.com), anexe o arquivo, cole o pedido acima e me mande a resposta dele.&quot;
+
+## Passo 3: trabalhar com o extrato
+
+Quando a pessoa colar a resposta do Gemini:
+
+- Responda usando só o extrato e diga de onde veio cada informação (página, capítulo ou artigo).
+- Se faltar alguma coisa, escreva um pedido novo e curto para o Gemini, em vez de pedir o arquivo inteiro.
+
+## Cuidados
+
+- Documento com dados pessoais ou sigilosos: lembre a pessoa de pensar antes de mandar para qualquer IA.
+- Se o arquivo for pequeno (poucas páginas), não precisa do Gemini: trabalhe direto com ele.
+- Custo: o app do Gemini é grátis com conta Google, dentro do limite de uso da conta.
+
+## No Claude Code
+
+O Gemini CLI não aceita mais conta Google pessoal grátis: ele manda migrar para o Antigravity. Se o comando `agy` (Antigravity CLI, do Google) estiver instalado e logado, ofereça rodar o pedido do passo 2 por ele. Mostre o comando antes e só rode com o OK da pessoa:
+
+1. Crie `permissao.json` com `{&quot;permissions&quot;:{&quot;allow&quot;:[&quot;read_file(CAMINHO_COMPLETO_DO_ARQUIVO)&quot;]}}`. Ele vale só para esta execução e só deixa ler esse arquivo.
+2. Rode, no modo só leitura:
+
+```bash
+agy -p &quot;[pedido do passo 2] O arquivo está em CAMINHO_COMPLETO_DO_ARQUIVO. Use a ferramenta de ler arquivo e não rode comandos.&quot; --mode plan --settings permissao.json --print-timeout 600s
+```
+
+Testamos assim com o arquivo em texto (.txt). O `agy` usa o limite de uso da conta Google, que o Google não publica em números. Antes de usar a saída como extrato, confira se ela traz trechos copiados com o lugar de cada um; se não trouxer, volte ao caminho do app (passo 2). Depois, siga o passo 3.
+</pre>
+<p>Um PDF grande ocupa dezenas de milhares de tokens na conversa e pesa em toda mensagem que vem depois. O Gemini aceita arquivos grandes no app gratuito, dentro do limite da conta Google. Esta skill usa o Gemini só para achar e copiar o que importa; o Claude faz o trabalho com o extrato.</p>
+<h2>Passo 1: entender o pedido</h2>
+<p>Se ainda não estiver claro, pergunte o que a pessoa quer do documento: a pergunta, o tipo de resultado (resumo, lista, tabela, texto) e para quê.</p>
+<h2>Passo 2: escrever o pedido para o Gemini</h2>
+<p>Entregue, dentro de um bloco de código, um pedido pronto neste formato (troque o que está entre colchetes):</p>
+<pre><code class="language-text">Leia o arquivo anexado inteiro. Vou usar o resultado em outra IA, então:
+1. Copie, palavra por palavra, só os trechos que ajudam a responder: [pergunta da pessoa]
+2. Antes de cada trecho, escreva onde ele está (página, capítulo ou artigo).
+3. Não resuma e não comente. Não inclua nada que não ajude a responder.
+4. No fim, liste o que você procurou e não encontrou.
+Limite: até 1.500 palavras.
+</code></pre>
+<p>Depois do bloco, escreva: &quot;Abra o Gemini (gemini.google.com), anexe o arquivo, cole o pedido acima e me mande a resposta dele.&quot;</p>
+<h2>Passo 3: trabalhar com o extrato</h2>
+<p>Quando a pessoa colar a resposta do Gemini:</p>
+<ul>
+<li>Responda usando só o extrato e diga de onde veio cada informação (página, capítulo ou artigo).</li>
+<li>Se faltar alguma coisa, escreva um pedido novo e curto para o Gemini, em vez de pedir o arquivo inteiro.</li>
+</ul>
+<h2>Cuidados</h2>
+<ul>
+<li>Documento com dados pessoais ou sigilosos: lembre a pessoa de pensar antes de mandar para qualquer IA.</li>
+<li>Se o arquivo for pequeno (poucas páginas), não precisa do Gemini: trabalhe direto com ele.</li>
+<li>Custo: o app do Gemini é grátis com conta Google, dentro do limite de uso da conta.</li>
+</ul>
+<h2>No Claude Code</h2>
+<p>O Gemini CLI não aceita mais conta Google pessoal grátis: ele manda migrar para o Antigravity. Se o comando <code>agy</code> (Antigravity CLI, do Google) estiver instalado e logado, ofereça rodar o pedido do passo 2 por ele. Mostre o comando antes e só rode com o OK da pessoa:</p>
+<ol>
+<li>Crie <code>permissao.json</code> com <code>{&quot;permissions&quot;:{&quot;allow&quot;:[&quot;read_file(CAMINHO_COMPLETO_DO_ARQUIVO)&quot;]}}</code>. Ele vale só para esta execução e só deixa ler esse arquivo.</li>
+<li>Rode, no modo só leitura:</li>
+</ol>
+<pre><code class="language-bash">agy -p &quot;[pedido do passo 2] O arquivo está em CAMINHO_COMPLETO_DO_ARQUIVO. Use a ferramenta de ler arquivo e não rode comandos.&quot; --mode plan --settings permissao.json --print-timeout 600s
+</code></pre>
+<p>Testamos assim com o arquivo em texto (.txt). O <code>agy</code> usa o limite de uso da conta Google, que o Google não publica em números. Antes de usar a saída como extrato, confira se ela traz trechos copiados com o lugar de cada um; se não trouxer, volte ao caminho do app (passo 2). Depois, siga o passo 3.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

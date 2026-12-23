@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comandos do Claude Code | Pekas.IA</title><meta name="description" content="9 comandos que quase ninguém usa"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>Comandos do Claude Code que quase ninguém usa</h1>
+<p>Conferido na documentação oficial (code.claude.com/docs) em 16/12/2026.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>O que faz</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/compact</code></td>
+<td>Resume a conversa e libera espaço no contexto. Aceita instruções: <code>/compact foque no código</code></td>
+<td>A conversa ficou longa e o Claude começa a se perder</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td>Mostra num gráfico colorido quanto do contexto já foi usado</td>
+<td>Para saber se está na hora de <code>/compact</code> ou <code>/clear</code></td>
+</tr>
+<tr>
+<td><code>Esc</code> <code>Esc</code> (ou <code>/rewind</code>)</td>
+<td>Volta a conversa e/ou o código para um ponto anterior</td>
+<td>O Claude estragou algo e você quer desfazer</td>
+</tr>
+<tr>
+<td><code>ultrathink</code> (no meio do pedido)</td>
+<td>Pede um raciocínio mais fundo só naquela resposta</td>
+<td>Bug difícil, decisão de arquitetura</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Começa uma conversa nova, com o contexto vazio</td>
+<td>Ao trocar de tarefa</td>
+</tr>
+<tr>
+<td><code>/model</code></td>
+<td>Troca o modelo e salva como padrão</td>
+<td>Tarefa simples num modelo mais barato, difícil num mais forte</td>
+</tr>
+<tr>
+<td><code>/usage</code> (ou <code>/cost</code>)</td>
+<td>Mostra o custo da sessão e os limites do plano</td>
+<td>Para controlar o gasto</td>
+</tr>
+<tr>
+<td><code>/memory</code></td>
+<td>Edita os arquivos <code>CLAUDE.md</code> (a memória do projeto)</td>
+<td>Para fixar regras que valem sempre</td>
+</tr>
+<tr>
+<td><code>Shift+Tab</code></td>
+<td>Alterna os modos, incluindo o modo de plano (no Windows pode ser <code>Alt+M</code>)</td>
+<td>Para o Claude planejar antes de mexer</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Atenção:</strong> só <code>ultrathink</code> é gatilho. &quot;think&quot; ou &quot;pensa mais&quot; são lidos como texto comum, segundo a documentação.</p>
+<hr />
+<p>Feito pelo @pekass.ia. Não somos afiliados à Anthropic.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>

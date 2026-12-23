@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O trio de IAs | Pekas.IA</title><meta name="description" content="Gemini lê, Claude escreve, GPT revisa"><link rel="stylesheet" href="estilo.css"></head><body><main><a class="topo" href="index.html">Pekas.IA</a><h1>O trio de IAs: Gemini lê, Claude escreve, GPT revisa</h1>
+<p>Cada IA faz o que faz melhor, e o Claude, que é o mais caro de usar, gasta token só escrevendo.</p>
+<pre><code>PDF gigante / vídeo do YouTube
+        │
+   1. GEMINI  → extrai só o que importa (trecho literal, com a página ou o minuto)
+        │
+   2. CLAUDE  → escreve o texto final usando só o extrato
+        │
+   3. GPT     → revisa: erro, trecho inventado, frase confusa
+        │
+   texto pronto
+</code></pre>
+<h2>1. Gemini: ler o PDF ou assistir o vídeo</h2>
+<p>Use o app do Gemini (gemini.google.com), que é grátis dentro do limite da sua conta Google. Anexe o PDF ou cole o link do YouTube e mande:</p>
+<pre><code>Vou usar sua resposta como fonte para outra IA escrever um texto sobre: [SEU TEMA / SUA PERGUNTA].
+Tire deste material SÓ o que ajuda a responder isso:
+- copie os trechos palavra por palavra (sem resumir com suas palavras);
+- indique a página (PDF) ou o minuto (vídeo) de cada trecho;
+- se algo importante não estiver no material, diga &quot;não está no material&quot;.
+No máximo 1.500 palavras.
+</code></pre>
+<blockquote>
+<p>No nosso teste (9/12/2026), o Gemini leu o Código de Defesa do Consumidor (161 páginas, 28.959 palavras) e devolveu 1.413 palavras com os artigos certos, copiados palavra por palavra.</p>
+</blockquote>
+<h2>2. Claude: escrever só com o extrato</h2>
+<p>Cole o extrato num chat novo do Claude:</p>
+<pre><code>Abaixo está um extrato (com páginas/minutos) de um material maior.
+Escreva [O QUE VOCÊ QUER: post, resumo, e-mail, roteiro...] usando SÓ este extrato.
+Não invente nada que não esteja nele; se faltar informação, diga o que falta.
+Cite a página ou o minuto entre parênteses quando usar um dado.
+
+EXTRATO:
+[cole aqui]
+</code></pre>
+<h2>3. GPT: revisar</h2>
+<p>Cole o texto do Claude <strong>e</strong> o extrato no ChatGPT:</p>
+<pre><code>Revise o TEXTO comparando com o EXTRATO (a fonte).
+Liste só os problemas, em tópicos:
+1. afirmações que não estão no extrato (inventadas);
+2. números ou nomes errados;
+3. frases confusas, com uma sugestão curta.
+Não reescreva o texto inteiro.
+
+TEXTO: [cole]
+EXTRATO: [cole]
+</code></pre>
+<p>Leve de volta ao Claude só a lista de problemas, para ele corrigir apenas esses trechos.</p>
+<h2>Para quem usa o Claude Code</h2>
+<p>Quer que o Claude Code faça o passo 1 sozinho, pelo terminal? Instale a skill <a href="pdf.html">gemini-le-o-pdf</a>, que vem junto (veja <a href="instalar.html">o COMO-INSTALAR</a>).</p>
+<h2>Por que funciona</h2>
+<ul>
+<li>O Claude não precisa ler as 161 páginas: lê só o extrato.</li>
+<li>O Gemini é bom em material longo e em vídeo.</li>
+<li>Uma segunda IA, que não escreveu o texto, enxerga erros que a primeira deixa passar.</li>
+</ul>
+<hr />
+<p>Feito pelo @pekass.ia. Não somos afiliados ao Google, à Anthropic nem à OpenAI. &quot;Grátis&quot; vale dentro do limite de cada conta.</p>
+</main><script>
+function copiar(b,t){navigator.clipboard.writeText(t).then(function(){var a=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=a},1500)})}
+document.querySelectorAll('pre').forEach(function(p){if(p.id)return;var b=document.createElement('button');b.textContent='Copiar';b.onclick=function(){copiar(b,p.innerText)};p.after(b)})
+var s=document.getElementById('copiar-skill');if(s)s.onclick=function(){copiar(s,document.getElementById('skill').textContent)}
+</script></body></html>
